@@ -5,7 +5,13 @@ interface ServiceFiltersProps {
   services: Service[];
 }
 
-const categories = ["All categories", "Shopping", "Images", "News", "Finance"];
+const categories = [
+  "All categories",
+  "Operational",
+  "Degraded",
+  "Down",
+  "Unknown",
+];
 
 function ServiceFilters({ services }: ServiceFiltersProps) {
   const [isOpen, setIsOpen] = useState(false);
