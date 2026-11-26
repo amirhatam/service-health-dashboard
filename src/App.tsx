@@ -16,7 +16,6 @@ function App() {
         <Sidebar />
         <main className="flex-1 min-w-0">
           <ServiceFilters services={mockServices} />
-
           <SummaryCards services={mockServices} />
           <ServiceList services={mockServices} />
         </main>

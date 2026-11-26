@@ -36,12 +36,12 @@ function ServiceCard({ service }: ServiceCardProps) {
           : `${service.responseTimeMs} ms`}
       </p>
 
-      <p className="my-3">
+      {/* <p className="my-3">
         <strong>Last checked:</strong>
         {service.lastCheckedAt === null
           ? "Never checked"
           : new Date(service.lastCheckedAt).toLocaleString()}
-      </p>
+      </p> */}
     </li>
   );
 }
