@@ -22,6 +22,12 @@ function App() {
       service.name.toLowerCase().includes(normalizedSearch) ||
       service.description.toLowerCase().includes(normalizedSearch);
 
+    // if (matchesStatus && matchesSearch == true) {
+    //   return matchesStatus && matchesSearch;
+    // } else {
+    //   return "Service not found";
+    // }
+
     return matchesStatus && matchesSearch;
   });
 
@@ -45,7 +51,11 @@ function App() {
             onReset={handleResetFilters}
           />
           <SummaryCards services={filteredServices} />
-          <ServiceList services={filteredServices} />
+          {filteredServices.length > 0 ? (
+            <ServiceList services={filteredServices} />
+          ) : (
+            <p className="p-6 text-red-500">Service not found</p>
+          )}
         </main>
       </div>
 
