@@ -47,16 +47,6 @@ function ServiceFilters({
     <section className="my-10 w-full p-6">
       <div className="mb-5 flex items-center justify-between gap-4">
         <h2 className="text-2xl font-bold">Find Services</h2>
-
-        {hasActiveFilter && (
-          <button
-            type="button"
-            onClick={onReset}
-            className="text-sm font-medium text-blue-700 hover:underline"
-          >
-            Reset filters
-          </button>
-        )}
       </div>
 
       <form onSubmit={handleSubmit}>
@@ -132,10 +122,20 @@ function ServiceFilters({
           {/* Search button */}
           <button
             type="submit"
-            className="rounded-e-lg bg-blue-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="rounded-e-lg bg-blue-700 mr-5 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             Search
           </button>
+
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={onReset}
+              className="text-sm font-medium hover:underline"
+            >
+              Reset filters
+            </button>
+          )}
         </div>
       </form>
     </section>
