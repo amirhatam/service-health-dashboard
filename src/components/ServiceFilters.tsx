@@ -1,44 +1,65 @@
 import { useState } from "react";
-import type { Service } from "../types/service";
+import type { ServiceStatus } from "../types/service";
+
+export type StatusFilter = ServiceStatus | "all";
 
 interface ServiceFiltersProps {
-  services: Service[];
+  search: string;
+  selectedStatus: StatusFilter;
+  onSearchChange: (value: string) => void;
+  onStatusChange: (status: StatusFilter) => void;
+  onReset: () => void;
 }
 
-const categories = [
-  "All categories",
-  "Operational",
-  "Degraded",
-  "Down",
-  "Unknown",
+const statusOptions: { value: StatusFilter; label: string }[] = [
+  { value: "all", label: "All statuses" },
+  { value: "operational", label: "Operational" },
+  { value: "degraded", label: "Degraded" },
+  { value: "down", label: "Down" },
+  { value: "unknown", label: "Unknown" },
 ];
 
-function ServiceFilters({ services }: ServiceFiltersProps) {
+function ServiceFilters({
+  search,
+  selectedStatus,
+  onSearchChange,
+  onStatusChange,
+  onReset,
+}: ServiceFiltersProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("All categories");
-  const [searchTerm, setSearchTerm] = useState("");
 
-  function handleCategorySelect(category: string) {
-    setSelectedCategory(category);
+  const currentOption =
+    statusOptions.find((option) => option.value === selectedStatus) ??
+    statusOptions[0];
+
+  function handleStatusSelect(status: StatusFilter) {
+    onStatusChange(status);
     setIsOpen(false);
   }
 
-  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    console.log({
-      category: selectedCategory,
-      search: searchTerm,
-    });
   }
+
+  const hasActiveFilter = search.trim() !== "" || selectedStatus !== "all";
 
   return (
     <section className="my-10 w-full p-6">
-      <h2 className="mb-5 text-2xl font-bold">
-        Find Services ({services.length})
-      </h2>
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h2 className="text-2xl font-bold">Find Services</h2>
 
-      <form onSubmit={handleSearch}>
+        {hasActiveFilter && (
+          <button
+            type="button"
+            onClick={onReset}
+            className="text-sm font-medium text-blue-700 hover:underline"
+          >
+            Reset filters
+          </button>
+        )}
+      </div>
+
+      <form onSubmit={handleSubmit}>
         <div className="flex w-full">
           {/* Dropdown */}
           <div className="relative shrink-0">
@@ -51,7 +72,7 @@ function ServiceFilters({ services }: ServiceFiltersProps) {
               onClick={() => setIsOpen((prev) => !prev)}
               className="inline-flex h-full items-center gap-2 rounded-s-lg border border-gray-300 bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              {selectedCategory}
+              {currentOption.label}
 
               <svg
                 className={`h-4 w-4 transition-transform ${
@@ -78,18 +99,18 @@ function ServiceFilters({ services }: ServiceFiltersProps) {
                 className="absolute left-0 top-full z-50 mt-1 w-44 rounded-lg border border-gray-200 bg-white shadow-lg"
               >
                 <ul className="py-2 text-sm text-gray-700">
-                  {categories.map((category) => (
-                    <li key={category}>
+                  {statusOptions.map((option) => (
+                    <li key={option.value}>
                       <button
                         type="button"
-                        onClick={() => handleCategorySelect(category)}
+                        onClick={() => handleStatusSelect(option.value)}
                         className={`block w-full px-4 py-2 text-left hover:bg-gray-100 ${
-                          selectedCategory === category
+                          selectedStatus === option.value
                             ? "bg-gray-100 font-semibold"
                             : ""
                         }`}
                       >
-                        {category}
+                        {option.label}
                       </button>
                     </li>
                   ))}
@@ -102,8 +123,8 @@ function ServiceFilters({ services }: ServiceFiltersProps) {
           <input
             type="search"
             id="search-dropdown"
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
+            value={search}
+            onChange={(event) => onSearchChange(event.target.value)}
             className="min-w-0 flex-1 border border-gray-300 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 placeholder-gray-500 focus:z-10 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Search for services..."
           />
