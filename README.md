@@ -1,75 +1,80 @@
-# React + TypeScript + Vite
+# Service Health Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, responsive web dashboard for monitoring the operational status, response times, and availability of web services and APIs.
 
-Currently, two official plugins are available:
+Built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**, this project demonstrates modular component architecture, strict type safety, controlled state management, and real-time filtering designed for frontend and DevOps workflows.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Table of Contents
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Current Limitations (MVP)](#current-limitations-mvp)
+- [Roadmap](#roadmap)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Overview
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+In modern production environments, engineering and DevOps teams need a centralized view to quickly identify which services are healthy, which are experiencing performance degradation, and which are unavailable.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The **Service Health Dashboard** provides:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- At-a-glance system status summaries (`Operational`, `Degraded`, `Down`, `Unknown`)
+- Real-time search and status filtering across monitored services
+- Detailed service cards displaying response times, endpoints, and last check timestamps
 
-```
+---
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Features
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Implemented (MVP)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Status Overview Cards:** Live counters for Total, Operational, Degraded, Down, and Unknown services dynamically synchronized with active filters.
+- **Real-Time Search & Filtering:** Search services by name or description and filter by status simultaneously, with a one-click filter reset.
+- **Service Monitoring Cards:** Displays service name, description, external URL, current status, response time in milliseconds (`ms`), and formatted last-checked timestamp.
+- **Graceful Null & Empty Handling:** Safely handles missing response times (`Unavailable`), unchecked services (`Never checked`), and empty filter results.
+- **Responsive Layout:** Adapts cleanly across mobile, tablet, and desktop viewports.
 
+---
+
+## Tech Stack
+
+- **Frontend Framework:** [React](https://react.dev/)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Build Tool & Dev Server:** [Vite](https://vite.dev/)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+
+---
+
+## Project Structure
+
+```text
+service-health-dashboard/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Footer.tsx
+│   │   ├── Header.tsx
+│   │   ├── ServiceCard.tsx
+│   │   ├── ServiceFilters.tsx
+│   │   ├── ServiceList.tsx
+│   │   ├── Sidebar.tsx
+│   │   └── SummaryCards.tsx
+│   ├── data/
+│   │   └── mockServices.ts
+│   ├── types/
+│   │   └── service.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
 ```
