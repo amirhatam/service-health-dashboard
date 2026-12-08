@@ -5,11 +5,18 @@ import Sidebar from "./components/Sidebar";
 import Footer from "./components/Footer";
 import SummaryCards from "./components/SummaryCards";
 import ServiceList from "./components/ServiceList";
+import ServiceDetails from "./components/ServiceDetails";
 import ServiceFilters, { type StatusFilter } from "./components/ServiceFilters";
+
+export type SortOption = "default" | "response-desc" | "response-asc";
 
 function App() {
   const [search, setSearch] = useState("");
   const [selectedStatus, setSelectedStatus] = useState<StatusFilter>("all");
+  const [sortBy, setSortBy] = useState<SortOption>("default");
+  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(
+    null,
+  );
 
   const normalizedSearch = search.trim().toLowerCase();
 
@@ -22,18 +29,36 @@ function App() {
       service.name.toLowerCase().includes(normalizedSearch) ||
       service.description.toLowerCase().includes(normalizedSearch);
 
-    // if (matchesStatus && matchesSearch == true) {
-    //   return matchesStatus && matchesSearch;
-    // } else {
-    //   return "Service not found";
-    // }
-
     return matchesStatus && matchesSearch;
   });
+
+  const visibleServices = [...filteredServices].sort((a, b) => {
+    if (sortBy === "default") {
+      return 0;
+    }
+
+    if (a.responseTimeMs === null && b.responseTimeMs === null) {
+      return 0;
+    }
+    if (a.responseTimeMs === null) {
+      return 1;
+    }
+    if (b.responseTimeMs === null) {
+      return -1;
+    }
+
+    return sortBy === "response-desc"
+      ? b.responseTimeMs - a.responseTimeMs
+      : a.responseTimeMs - b.responseTimeMs;
+  });
+
+  const selectedService =
+    mockServices.find((service) => service.id === selectedServiceId) ?? null;
 
   function handleResetFilters() {
     setSearch("");
     setSelectedStatus("all");
+    setSortBy("default");
   }
 
   return (
@@ -46,13 +71,26 @@ function App() {
           <ServiceFilters
             search={search}
             selectedStatus={selectedStatus}
+            sortBy={sortBy}
             onSearchChange={setSearch}
             onStatusChange={setSelectedStatus}
+            onSortChange={setSortBy}
             onReset={handleResetFilters}
           />
+
           <SummaryCards services={filteredServices} />
-          {filteredServices.length > 0 ? (
-            <ServiceList services={filteredServices} />
+
+          <ServiceDetails
+            service={selectedService}
+            onClose={() => setSelectedServiceId(null)}
+          />
+
+          {visibleServices.length > 0 ? (
+            <ServiceList
+              services={visibleServices}
+              selectedServiceId={selectedServiceId}
+              onSelectService={setSelectedServiceId}
+            />
           ) : (
             <p className="p-6 text-red-500">Service not found</p>
           )}
