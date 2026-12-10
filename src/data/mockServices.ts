@@ -9,6 +9,14 @@ export const mockServices: Service[] = [
     status: "operational",
     responseTimeMs: 120,
     lastCheckedAt: "2026-10-18T13:55:00.000Z",
+    history: [
+      { timestamp: "2026-10-18T13:05:00.000Z", responseTimeMs: 112 },
+      { timestamp: "2026-10-18T13:15:00.000Z", responseTimeMs: 118 },
+      { timestamp: "2026-10-18T13:25:00.000Z", responseTimeMs: 135 },
+      { timestamp: "2026-10-18T13:35:00.000Z", responseTimeMs: 124 },
+      { timestamp: "2026-10-18T13:45:00.000Z", responseTimeMs: 115 },
+      { timestamp: "2026-10-18T13:55:00.000Z", responseTimeMs: 120 },
+    ],
   },
   {
     id: "auth-api",
@@ -18,6 +26,14 @@ export const mockServices: Service[] = [
     status: "operational",
     responseTimeMs: 85,
     lastCheckedAt: "2026-10-18T13:55:10.000Z",
+    history: [
+      { timestamp: "2026-10-18T13:05:10.000Z", responseTimeMs: 92 },
+      { timestamp: "2026-10-18T13:15:10.000Z", responseTimeMs: 88 },
+      { timestamp: "2026-10-18T13:25:10.000Z", responseTimeMs: 95 },
+      { timestamp: "2026-10-18T13:35:10.000Z", responseTimeMs: 81 },
+      { timestamp: "2026-10-18T13:45:10.000Z", responseTimeMs: 84 },
+      { timestamp: "2026-10-18T13:55:10.000Z", responseTimeMs: 85 },
+    ],
   },
   {
     id: "payment-api",
@@ -27,6 +43,14 @@ export const mockServices: Service[] = [
     status: "degraded",
     responseTimeMs: 1450,
     lastCheckedAt: "2026-10-18T13:55:20.000Z",
+    history: [
+      { timestamp: "2026-10-18T13:05:20.000Z", responseTimeMs: 240 },
+      { timestamp: "2026-10-18T13:15:20.000Z", responseTimeMs: 310 },
+      { timestamp: "2026-10-18T13:25:20.000Z", responseTimeMs: 580 },
+      { timestamp: "2026-10-18T13:35:20.000Z", responseTimeMs: 920 },
+      { timestamp: "2026-10-18T13:45:20.000Z", responseTimeMs: 1290 },
+      { timestamp: "2026-10-18T13:55:20.000Z", responseTimeMs: 1450 },
+    ],
   },
   {
     id: "storage",
@@ -36,6 +60,14 @@ export const mockServices: Service[] = [
     status: "down",
     responseTimeMs: null,
     lastCheckedAt: "2026-10-18T13:55:30.000Z",
+    history: [
+      { timestamp: "2026-10-18T13:05:30.000Z", responseTimeMs: 160 },
+      { timestamp: "2026-10-18T13:15:30.000Z", responseTimeMs: 210 },
+      { timestamp: "2026-10-18T13:25:30.000Z", responseTimeMs: 740 },
+      { timestamp: "2026-10-18T13:35:30.000Z", responseTimeMs: null },
+      { timestamp: "2026-10-18T13:45:30.000Z", responseTimeMs: null },
+      { timestamp: "2026-10-18T13:55:30.000Z", responseTimeMs: null },
+    ],
   },
   {
     id: "email",
@@ -45,5 +77,6 @@ export const mockServices: Service[] = [
     status: "unknown",
     responseTimeMs: null,
     lastCheckedAt: null,
+    history: [],
   },
 ];
