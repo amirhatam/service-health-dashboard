@@ -22,7 +22,7 @@ function ServiceDetails({ service, onClose }: ServiceDetailsProps) {
     <section className="mx-6 my-6 rounded-lg border border-gray-300 bg-white p-6 text-gray-900 shadow-sm">
       <div className="mb-4 flex items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold">{service.name}</h2>
+          <strong>{service.name}</strong>
           <p className="text-sm text-gray-600">{service.description}</p>
         </div>
 
