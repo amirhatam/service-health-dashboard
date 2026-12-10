@@ -1,4 +1,5 @@
 import type { Service, ServiceStatus } from "../types/service";
+import ResponseTimeChart from "./ResponseTimeChart";
 
 interface ServiceDetailsProps {
   service: Service | null;
@@ -18,7 +19,7 @@ function ServiceDetails({ service, onClose }: ServiceDetailsProps) {
   }
 
   return (
-    <section className="mx-auto my-6 rounded-lg border border-gray-300 bg-white p-6 shadow-sm">
+    <section className="mx-6 my-6 rounded-lg border border-gray-300 bg-white p-6 text-gray-900 shadow-sm">
       <div className="mb-4 flex items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold">{service.name}</h2>
@@ -65,6 +66,8 @@ function ServiceDetails({ service, onClose }: ServiceDetailsProps) {
             : new Date(service.lastCheckedAt).toLocaleString()}
         </p>
       </div>
+
+      <ResponseTimeChart history={service.history} />
     </section>
   );
 }
