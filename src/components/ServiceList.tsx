@@ -13,7 +13,7 @@ function ServiceList({
   onSelectService,
 }: ServiceListProps) {
   return (
-    <section className="mx-auto my-10 p-6">
+    <section className="mx-auto mb-10 p-6">
       <h2 className="mb-5 text-2xl font-bold">Services Overview</h2>
 
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
